@@ -1,0 +1,9 @@
+*.bin
+*.BIN
+*.rom
+*.ko
+*.log
+*.pem
+*.key
+*.zip
+.env
