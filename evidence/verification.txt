@@ -1,0 +1,49 @@
+Project IronLink — selected operator-provided terminal excerpts
+Date: 2026-12-03
+This is a curated evidence extract, not the original full log. Hostname, username, absolute home paths and GPU UUIDs omitted. No new measurements were generated.
+
+--- Dual GPU PCIe capabilities ---
+02:00.0 BAR 1: current size: 32GB
+03:00.0 BAR 1: current size: 32GB
+
+--- Stock driver 595.112.07 P2P ---
+       GPU0 GPU1
+GPU0   X    CNS
+GPU1   CNS  X
+
+--- Stock driver 615.71.09 P2P ---
+       GPU0 GPU1
+GPU0   X    GNS
+GPU1   GNS  X
+
+--- Trial-loaded patched driver: read and write matrices ---
+       GPU0 GPU1
+GPU0   X    OK
+GPU1   OK   X
+
+--- Actual integrity test summary (before persistent installation) ---
+  bandwidth (cudaMemcpyPeerAsync, 256 MiB x 20, contents checked): A->B 10.24 GB/s, B->A 10.17 GB/s, both ways at once 19.18 GB/s
+  RESULT PASS 0000:02:00.0 0000:03:00.0 max-mib 4096 cases 264 transfers 2112 copied 1403.6 GiB
+PASS integrity 0000:02:00.0 <-> 0000:03:00.0 (max-mib 4096, 264 cases)
+integrity: 1 pair(s) tested, 0 skipped, 0 not run (no peer access)
+ALL PASS
+
+--- Post-reboot configuration check ---
+== modules (kernel 7.2.1-x64v2-xanmod1)
+PASS nvidia loaded from the patched build (/lib/modules/7.2.1-x64v2-xanmod1/updates/p2p)
+PASS nvidia-modeset loaded from the patched build (/lib/modules/7.2.1-x64v2-xanmod1/updates/p2p)
+PASS nvidia-drm loaded from the patched build (/lib/modules/7.2.1-x64v2-xanmod1/updates/p2p)
+PASS nvidia-uvm loaded from the patched build (/lib/modules/7.2.1-x64v2-xanmod1/updates/p2p)
+PASS 0000:02:00.0 BAR1 32768 MiB >= VRAM 24576 MiB
+PASS 0000:03:00.0 BAR1 32768 MiB >= VRAM 24576 MiB
+PASS topo -p2p r 0000:02:00.0 <-> 0000:03:00.0: OK (P2P offered; no data check)
+PASS topo -p2p w 0000:02:00.0 <-> 0000:03:00.0: OK (P2P offered; no data check)
+== kernel log this boot
+PASS Xid lines: 0
+PASS AER lines: 0
+PASS DMAR lines: 0
+PASS init failures lines: 0
+DynBar1P2P refusal lines: 0
+SETUP OK, DATA NOT CHECKED
+
+The full raw report was saved on the original workstation by the upstream checker.
