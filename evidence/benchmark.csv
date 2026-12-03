@@ -1,0 +1,14 @@
+metric,value,unit,phase,notes
+peer_copy_gpu0_to_gpu1,10.24,GB/s,trial,256 MiB x 20; contents checked
+peer_copy_gpu1_to_gpu0,10.17,GB/s,trial,256 MiB x 20; contents checked
+peer_copy_bidirectional,19.18,GB/s,trial,simultaneous directions; contents checked
+integrity_cases_passed,264,cases,trial,all cases passed
+integrity_transfers,2112,transfers,trial,verified
+integrity_data_copied,1403.6,GiB,trial,aggregate
+integrity_max_allocation,4096,MiB,trial,largest tested allocation
+bar1_gpu0,32768,MiB,post_reboot,configuration check
+bar1_gpu1,32768,MiB,post_reboot,configuration check
+xid_lines,0,lines,post_reboot,current boot log
+aer_lines,0,lines,post_reboot,current boot log
+dmar_lines,0,lines,post_reboot,current boot log
+init_failure_lines,0,lines,post_reboot,current boot log
