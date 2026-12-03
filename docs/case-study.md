@@ -2,6 +2,19 @@
 
 **Test date:** 3 December 2026. Evidence is from the workstation operator's terminal outputs and troubleshooting conversation, not an independent lab replication. Earlier firmware details are recorded from the session's troubleshooting history. The full raw compatibility report remains on the workstation.
 
+## Disclaimer — Read before attempting
+
+> [!WARNING]
+> This independent experimental case study is provided for educational and informational purposes only, **AS IS**, without express or implied warranties of any kind, including fitness for a particular purpose, accuracy, reliability or compatibility. It is not an official HP, NVIDIA or Ubuntu procedure and is not endorsed by those organizations.
+>
+> Modifying BIOS/UEFI firmware, SPI flash protections, hardware jumpers, PCIe settings, boot configuration or GPU kernel drivers can permanently brick a motherboard, prevent booting, destabilize the system, corrupt data, weaken security, damage hardware or affect warranty and vendor support. Disabling IOMMU or Secure Boot and holding driver packages can increase security exposure. Results from this specific workstation do not guarantee success elsewhere.
+>
+> **Proceed entirely at your own risk.** Independently verify all instructions, hardware revisions, firmware images and software versions. Make tested offline backups, ensure a viable external SPI recovery method and a known-good boot configuration, and do not use an experimental setup for critical workloads without independent validation. A successful capability check is not proof of data integrity.
+>
+> To the maximum extent permitted by applicable law, the repository owner, authors and contributors disclaim liability for losses, damage, data corruption, downtime, warranty consequences or other claims arising from use, misuse or reliance on this material. Nothing in this notice excludes liability that cannot lawfully be excluded.
+>
+> Third-party projects and trademarks belong to their respective owners. Their own licenses and terms apply. This repository documents an integration experiment; it does not claim ownership of upstream firmware modifications or driver patches.
+
 ## 1. Objective and acceptance criteria
 
 Enable direct CUDA GPU-to-GPU reads and writes on two RTX 3090s without NVLink, preserve normal graphical operation, verify data rather than trusting capability flags, and persist the working driver. The eventual AI goal is to improve multi-GPU inference; no speedup is asserted until comparable inference benchmarks exist.
